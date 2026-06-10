@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Digital - Salão</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#d946ef">
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+
+    <header class="bg-fuchsia-600 text-white p-6 shadow-md text-center rounded-b-3xl">
+        <h1 class="text-3xl font-bold">Studio de Beleza</h1>
+        <p class="text-sm mt-1 opacity-90">Agende seu horário direto pelo WhatsApp</p>
+    </header>
+
+    <main class="p-6 max-w-md mx-auto">
+        <h2 class="text-xl font-semibold mb-4 text-gray-700">Nossos Serviços</h2>
+        <div class="space-y-4">
+            
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex justify-between items-center">
+                <div>
+                    <h3 class="font-bold text-lg">Corte Feminino</h3>
+                    <p class="text-gray-500 text-sm">Corte, lavagem e finalização</p>
+                </div>
+                <button onclick="abrirModal('Corte Feminino')" class="bg-fuchsia-600 text-white px-4 py-2 rounded-lg font-semibold shadow hover:bg-fuchsia-700 transition">Agendar</button>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex justify-between items-center">
+                <div>
+                    <h3 class="font-bold text-lg">Escova Modeladora</h3>
+                    <p class="text-gray-500 text-sm">Fios alinhados e com movimento</p>
+                </div>
+                <button onclick="abrirModal('Escova Modeladora')" class="bg-fuchsia-600 text-white px-4 py-2 rounded-lg font-semibold shadow hover:bg-fuchsia-700 transition">Agendar</button>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex justify-between items-center">
+                <div>
+                    <h3 class="font-bold text-lg">Manicure Completa</h3>
+                    <p class="text-gray-500 text-sm">Cutilagem e esmaltação</p>
+                </div>
+                <button onclick="abrirModal('Manicure Completa')" class="bg-fuchsia-600 text-white px-4 py-2 rounded-lg font-semibold shadow hover:bg-fuchsia-700 transition">Agendar</button>
+            </div>
+
+        </div>
+
+        <footer class="mt-10 text-center">
+            <p class="text-gray-400 text-xs">Powered by Junio Carvalho</p>
+        </footer>
+    </main>
+
+    <div id="modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4">
+        <div class="bg-white p-6 rounded-2xl max-w-sm w-full shadow-2xl">
+            <h3 class="text-xl font-bold mb-2">Quase lá!</h3>
+            <p class="text-gray-600 mb-4 text-sm">Como podemos te chamar?</p>
+            <input type="text" id="nomeCliente" placeholder="Digite seu nome" class="w-full border border-gray-300 p-3 rounded-lg mb-4 focus:outline-none focus:border-fuchsia-500">
+            <div class="flex space-x-3">
+                <button onclick="fecharModal()" class="flex-1 bg-gray-200 text-gray-700 py-3 rounded-lg font-semibold">Cancelar</button>
+                <button onclick="enviarWhatsApp()" class="flex-1 bg-green-500 text-white py-3 rounded-lg font-semibold shadow hover:bg-green-600">Ir pro WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let servicoSelecionado = '';
+        // Número do proprietário do estabelescimento
+        const numeroWhatsApp = '5511999999999'; 
+
+        function abrirModal(nomeServico) {
+            servicoSelecionado = nomeServico;
+            document.getElementById('modal').classList.remove('hidden');
+        }
+
+        function fecharModal() {
+            document.getElementById('modal').classList.add('hidden');
+            document.getElementById('nomeCliente').value = ''; 
+        }
+
+        function enviarWhatsApp() {
+            const nomeCliente = document.getElementById('nomeCliente').value.trim();
+            
+            if(!nomeCliente) {
+                alert('Por favor, insira seu nome para continuarmos.');
+                return;
+            }
+
+            const mensagem = `Olá! Me chamo ${nomeCliente} e vi no aplicativo que vocês oferecem o serviço de *${servicoSelecionado}*. Gostaria de saber mais e agendar um horário!`;
+            
+            const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
+            window.open(url, '_blank');
+            
+            fecharModal();
+        }
+    </script>
+</body>
+</html>

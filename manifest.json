@@ -1,0 +1,21 @@
+{
+  "name": "Catálogo do Salão",
+  "short_name": "Salão",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f9fafb",
+  "theme_color": "#d946ef",
+  "description": "Aplicativo de gerenciameto e vitrine de serviços de beleza.",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192.png?text=S",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://via.placeholder.com/512.png?text=S",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
